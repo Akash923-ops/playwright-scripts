@@ -6,10 +6,12 @@ test("sorted order", async ({ page }) => {
 
    // const sorted: Locator = page.locator("#animals > option");    // sorted fropdown
     const sorted: Locator = page.locator("#colors > option");           // unsorted dropdown
+    expect(sorted).toHaveCount(7);
 
     const c: string[] = (await sorted.allTextContents()).map(text => text.trim());
 
     console.log(c);
+    expect(c).toContain("Green")
 
     // Original array
     const original: string[] = [...c];

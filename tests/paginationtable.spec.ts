@@ -16,7 +16,7 @@ test("paginationtable", async ({ page }) => {
             console.log(await row.innerText());
         }
 
-        const disable: Locator = page.locator("button[aria-label='Next']");
+        const disable: Locator = page.locator(" button[aria-label='Next']");
 
         const a: string | null = await disable.getAttribute("class");
 

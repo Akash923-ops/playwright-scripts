@@ -65,7 +65,7 @@ test("test6", async ({ page }) => {
 
 3.Run test which are belongsa to the sanity and regression test
 
-npx playeright test tests/filename.spc.ts --grep "(?=*@sanity)(?=*@regression)"
+npx playeright test tests/filename.spc.ts --grep "(?=.*@sanity)(?=.*@regression)"
 
 4. run the test which is belongs to either sanity or regression test
 
@@ -77,6 +77,8 @@ px playeright test tests/filename.spc.ts --grep "@sanity" --grep-invert "@regres
 
 
 */
+
+
 /*
 test("test1", { tag: '@sanity' }, async ({ page }) => {
 
@@ -101,7 +103,7 @@ test("both", { tag: ['@sanity', '@regression'] }, async ({ page }) => {
 
     await page.locator(".w5hRs").click();
 
-    await page.locator("text=Popular on the Google Store.").toHaveText("Popular on the Google Store.");
+    //await page.locator("text=Popular on the Google Store.").toHaveText("Popular on the Google Store.");
 
 });
 */

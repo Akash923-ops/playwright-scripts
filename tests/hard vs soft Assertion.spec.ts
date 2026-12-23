@@ -35,5 +35,5 @@
 
 one test and one assertion(expect) go with Headers
 
-multiple test with multiple assertion(expect) go with sift
+multiple test with multiple assertion(expect) go with soft
 */

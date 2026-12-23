@@ -89,7 +89,7 @@ test.afterEach("aftereach", async () => {
 
 });
 
-test.describe("group",async()=>)
+test.describe("group",async()=>
 {
 
 test("find the products", async () => {
@@ -119,4 +119,4 @@ test("add to card", async () => {
 
     await page.locator(".btn.btn-success.btn-lg").click();
 
-})};
+})});

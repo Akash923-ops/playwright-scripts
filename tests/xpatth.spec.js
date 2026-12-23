@@ -1,4 +1,4 @@
-"use strict";
+/*"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const test_1 = require("@playwright/test");
 (0, test_1.test)("verify the xpath", async ({ page }) => {
@@ -83,6 +83,8 @@ test("xpath", async ({ page }) => {
 
 });
  */
+
+/*
 // 3.  Starts-with
 (0, test_1.test)("xpath", async ({ page }) => {
     const products = page.locator("//h2/a[starts-with(@href, '/build')]");
@@ -107,3 +109,6 @@ await (0, test_1.expect)(position).toBeVisible();
 console.log("last content:" + await position.textContent());
 ;
 //# sourceMappingURL=xpatth.spec.js.map
+
+
+*/

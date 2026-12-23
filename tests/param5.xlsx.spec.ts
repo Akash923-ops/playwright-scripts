@@ -1,33 +1,31 @@
+
 import { test, expect } from "@playwright/test";
-
-import fs from 'fs';
 import * as XLSX from "xlsx";
+import fs from "fs"
 
-// load excel file
-// file -- workbook, sheet, column and row
-//npm install xlsx --save-dev --install
+// Load Excel file
+const xlspath = "./testdata/Data.xlsx";
 
-const xlspath = "./testdata/Data.xlsx";      // take the data
- 
-const workbook = XLSX.readFile(xlspath);       // read the file
+const workbook = XLSX.readFile(xlspath);
 
-const sheetname = workbook.SheetNames[0];      // take the sheetsNO
+const sheetname = workbook.SheetNames[0];
 
-const wotksheet = workbook.Sheets[sheetname]; // take the sheets
+const worksheet = workbook.Sheets[sheetname];
 
-const logindata: any[] = XLSX.utils.sheet_to_json(wotksheet);  // convert to jason file
+// Convert Excel data into JSON
+const logindata: any[] = XLSX.utils.sheet_to_json(worksheet);
 
 test.describe("email and pwd", () => {
 
-    for (const { email, Password, validity } of logindata) {
+    for (const { Email, password, validity } of logindata) {
 
-        test(`search email and pwd - ${email}, ${Password}`, async ({ page }) => {
+        test(`email and pwd for user - ${Email}, ${password}`, async ({ page }) => {
 
             await page.goto("https://demowebshop.tricentis.com/login");
 
-            await page.locator("#Email").fill(email);
+            await page.locator("#Email").fill(Email);
 
-            await page.locator("#Password").fill(Password);
+            await page.locator("#Password").fill(password);
 
             await page.locator("input[value='Log in']").click();
 

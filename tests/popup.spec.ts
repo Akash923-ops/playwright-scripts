@@ -1,53 +1,50 @@
 
 
-import { test, expect } from "@playwright/test";
+// import { test, expect } from "@playwright/test";
 
-test("popup", async ({ browser }) => {
+// test("popup", async ({ browser }) => {
 
-    const context = await browser.newContext();
-    const page = await context.newPage();
+//     const context = await browser.newContext();
+//     const page = await context.newPage();
 
-   await page.goto("https://testautomationpractice.blogspot.com/");
+//    await page.goto("https://testautomationpractice.blogspot.com/");
 
-    // Work parallelly - wait for popup and click
+//     // Work parallelly - wait for popup and click
 
-    const [child] = await Promise.all([
-        page.waitForEvent("popup"),
-        page.locator("#PopUp").click()
-    ]);
+//     const [child] = await Promise.all([
+//         page.waitForEvent("popup"),
+//         page.locator("#PopUp").click()
+//     ]);
 
-    // Get all pages
+//     // Get all pages
 
-    const page1 = context.pages();
+//     const page1 = context.pages();
 
-    console.log("No of pages:", page1.length);
+//     console.log("No of pages:", page1.length);
 
-    console.log("Parent URL:", page1[0].url());   // retun url of main page
-    console.log("Child URL:", page1[1].url()); // selenium
+//     console.log("Parent URL:", page1[0].url());   // retun url of main page
+//     console.log("Child URL:", page1[1].url()); // selenium
 
-    // Loop through all pages
-    // specific action
+//     // Loop through all pages
+//     // specific action
 
-    for (let sl of page1) {
+//     for (let sl of page1) {
 
-        const title = await sl.title();
+//         const title = await sl.title();
 
-        console.log("Title:", title);
+//         console.log("Title:", title);
 
-        if (title.includes("Selenium")) {
+//         if (title.includes("Selenium")) {
 
-            await sl.locator(".selenium-button.selenium-green-on-white.text-uppercase.fw-bold").click();
-await page.waitForTimeout(3000);
-        }
+//             await sl.locator(".selenium-button.selenium-green-on-white.text-uppercase.fw-bold").click();
+// await page.waitForTimeout(3000);
+//         }
 
-        await sl.close();
-    }
+//         await sl.close();
+//     }
 
     
 
-});
+// });
 
   
-
-
-

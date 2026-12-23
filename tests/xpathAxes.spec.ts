@@ -24,6 +24,8 @@ test("xpathAxes", async ({ page }) => {
      //child (get all <td> children of the second <tr> in the table)
 
      const child: Locator = page.locator('//table[@id="customers"]//tr[2]/child::td');
+    // page.locator("table[id="customers"]>tbody>tr:first-child")           //css
+      //page.locator("table[id="customers"]>tbody>tr:nth-child(1)")        //css
 
 await expect(child).toHaveCount(3);
 

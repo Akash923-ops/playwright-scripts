@@ -14,6 +14,10 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+// grep:/@sanity/,                    // by akash
+// grepInvert:/@regression/,           // by akash
+//grep:/(?=.*@sanity)(?=.*@regression)/,    // by akash
+ 
 
   // to change the timeout globally for all the test(default time is 30000 ms/30 sec ) by akash
   // timeout:60000             
@@ -43,14 +47,14 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     
-    screenshot: "only-on-failure",    // by akash
-    video:"retain-on-failure",         // by akash
+    //screenshot: "only-on-failure",    // by akash
+    //video:"retain-on-failure",         // by akash
  
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "of",      // by akash
+    trace: "retain-on-failure",      // by akash
   },
 
   /* Configure projects for major browsers */
@@ -58,7 +62,7 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-      //fullyParallel: true,
+     // fullyParallel: true,
     },
 /*
     {

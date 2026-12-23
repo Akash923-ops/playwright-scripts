@@ -1,6 +1,6 @@
 
 import { test, expect, Locator } from "@playwright/test";
-test("dynamic table", async ({ page }) => {
+test("dynamic table finding", async ({ page }) => {
 
     await page.goto("https://practice.expandtesting.com/dynamic-table");
 
@@ -51,6 +51,32 @@ test("dynamic table", async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
+});
+
+
+
+
+
+
+
+
+test("dynamic table changes ", async ({ page }) => {
+  await page.goto("https://practice.expandtesting.com/dynamic-table");
+
+  // Find the row that contains "Chrome"
+  const chromeRow = page.locator("table tbody tr", { hasText: "Chrome" });
+
+  // Get the CPU value (the cell with a % sign) from that row
+  const cpuInTable = await chromeRow.locator("td", { hasText: "%" }).innerText();
+
+  // Get the value from the yellow box
+  const cpuInYellowBox = await page.locator("#chrome-cpu").innerText();
+
+  console.log("Table:", cpuInTable);
+  console.log("Yellow box:", cpuInYellowBox);
+
+  // Yellow box text should contain the table value
+  expect(cpuInYellowBox).toContain(cpuInTable);
 });
 
 

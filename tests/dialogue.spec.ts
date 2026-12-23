@@ -5,7 +5,7 @@ import { test, expect, Locator } from "@playwright/test";
 test("Simple dialogue", async ({ page }) => {
 
     
-
+// 1.Alert msg
     page.on("dialog", async (dialog) => {
 
         console.log("Dialog type:", dialog.type());

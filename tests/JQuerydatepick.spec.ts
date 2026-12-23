@@ -1,5 +1,5 @@
 
-import { test, expect, Locator, Page } from "@playwright/test";
+import { test, expect, Locator,chromium, Page } from "@playwright/test";
 
 /*async function selectdate(
     TargetYear: string,
@@ -57,7 +57,7 @@ test("jquery", async ({ page }) => {
     // Second approach
     await datepick.click();
 
-    // fuure target date
+    // future target date
     // const year = "2027";
     // const month = "December";
     // const date = "4";
@@ -78,72 +78,225 @@ test("jquery", async ({ page }) => {
     await page.waitForTimeout(3000);
 
 });
-*/
 
+*/
    
 
 
-async function name(
-    TargetYear: string,
-    TargetMonth: string,
-    TargetDate: string,
+// async function name(
+//     TargetYear: string,
+//     TargetMonth: string,
+//     TargetDate: string,
+//     page: Page,
+//     isfuture: boolean
+// ) {
+
+//     while (true) {
+
+//         const Curentmonth: string = await page.locator(".ui-datepicker-month").innerText();
+//         const Curentyear: string = await page.locator(".ui-datepicker-year").innerText();
+
+//         if (Curentyear === TargetYear && Curentmonth === TargetMonth) {
+//             break;
+//         }
+
+//         if (isfuture) {
+//             await page.locator(".ui-datepicker-next").click();
+//         }
+//         else {
+//             await page.locator(".ui-datepicker-prev").click();
+//         }
+//     }
+
+//     const date1: Locator[] = await page.locator(".ui-datepicker-calendar tbody tr td").all();
+
+//     for (let dt of date1) {
+
+//         const d = await dt.innerText();
+
+//         if (d === TargetDate) {
+//             await dt.click();
+//             break;
+//         }
+//     }
+// }
+
+// test("datepickup", async ({ page }) => {
+
+//     await page.goto("https://testautomationpractice.blogspot.com/");
+
+//     const fill: Locator = page.locator("#datepicker");
+
+//     await expect(fill).toBeVisible();
+
+//     // await fill.fill("04/12/2026");
+//     await fill.click();
+
+//     //
+//     const Year = "2027";
+//     const month = "December";
+//     const date = "04";
+
+//     await name(Year, month, date, page, true);
+
+//     const expectdate = "12/04/2027";
+
+//     await expect(fill).toHaveValue(expectdate);
+
+//     await page.waitForTimeout(3000);
+
+// });
+
+
+
+
+
+
+
+
+
+
+// Future
+
+test.describe("suit date pickup", async () => {
+
+    test('date pickup', async () => {
+
+        const browser = await chromium.launch({ headless: false });
+
+        const context = await browser.newContext();
+
+        const page = await context.newPage();
+
+        await page.goto("https://testautomationpractice.blogspot.com/");
+
+        const date: Locator = page.locator("#datepicker");
+        const year: number = 2027;
+        const month: string = "12";
+        const date1: number = 20;
+
+        // 1. Type the date (format: mm/dd/yyyy)
+        await date.fill(`${month}/${date1}/${year}`);
+
+        const b: string = await date.inputValue();
+        console.log("sdgsg:", b);
+        expect(b).toBe("12/20/2027");
+
+        // 2. Open the calendar and move forward with the Next arrow
+        await date.click();
+        await page.locator(".ui-datepicker-next").click();
+
+       
+        await browser.close();
+
+    });
+
+});
+
+// Past
+
+
+test.describe("suit jequery", async () => {
+
+    test('Jquery', async () => {
+
+        const browser = await chromium.launch({ headless: false });
+
+        const context = await browser.newContext();
+
+        const page = await context.newPage();
+
+        await page.goto("https://testautomationpractice.blogspot.com/");
+
+        const date: Locator = page.locator("#datepicker");
+        const year: number = 2025;
+        const month: string = "12";
+        const date1: number = 20;
+
+        // 1. Type the date (format: mm/dd/yyyy)
+        await date.fill(`${month}/${date1}/${year}`);
+
+        const b: string = await date.inputValue();
+        console.log("sdgsg:", b);
+        expect(b).toBe("12/20/2025");
+
+        // 2. Open the calendar and move forward with the Next arrow
+        await date.click();
+        await page.locator(".ui-datepicker-prev").click();
+
+       
+        await browser.close();
+
+    });
+
+});
+
+// past and future
+
+
+
+async function select(
+    targetyear: number,
+    targetmonth: string,
+    targetdate: number,
     page: Page,
     isfuture: boolean
 ) {
 
+    // Move Next/Prev until the calendar shows the target month and year
     while (true) {
+        const year: string = await page.locator(".ui-datepicker-year").innerText();
+        const month: string = await page.locator(".ui-datepicker-month").innerText();
 
-        const Curentmonth: string = await page.locator(".ui-datepicker-month").innerText();
-        const Curentyear: string = await page.locator(".ui-datepicker-year").innerText();
-
-        if (Curentyear === TargetYear && Curentmonth === TargetMonth) {
+        if (Number(year) === targetyear && month === targetmonth) {
             break;
         }
 
         if (isfuture) {
             await page.locator(".ui-datepicker-next").click();
-        }
-        else {
+        } else {
             await page.locator(".ui-datepicker-prev").click();
         }
     }
 
-    const date1: Locator[] = await page.locator(".ui-datepicker-calendar tbody tr td").all();
+    // Pick the day
+    const d: Locator[] = await page.locator(".ui-datepicker-calendar>tbody>tr>td").all();
 
-    for (let dt of date1) {
-
-        const d = await dt.innerText();
-
-        if (d === TargetDate) {
-            await dt.click();
+    for (let v of d) {
+        const z: string = await v.innerText();
+        if (z.trim() === String(targetdate)) {
+            await v.click();
             break;
         }
     }
 }
 
-test("datepickup", async ({ page }) => {
+test.describe("suit", async () => {
 
-    await page.goto("https://testautomationpractice.blogspot.com/");
+    test('login with', async () => {
 
-    const fill: Locator = page.locator("#datepicker");
+        const browser = await chromium.launch({ headless: false });
 
-    await expect(fill).toBeVisible();
+        const context = await browser.newContext();
 
-    // await fill.fill("04/12/2026");
-    await fill.click();
+        const page = await context.newPage();
 
-    //
-    const Year = "2027";
-    const month = "December";
-    const date = "04";
+        await page.goto("https://testautomationpractice.blogspot.com/");
 
-    await name(Year, month, date, page, true);
+        const date: Locator = page.locator("#datepicker");
+        const year: number = 2027;
+        const month: string = "December";
+        const date1: number = 20;
 
-    const expectdate = "12/04/2027";
+        await date.click();   // open the calendar first
 
-    await expect(fill).toHaveValue(expectdate);
+        await select(year, month, date1, page, true);
 
-    await page.waitForTimeout(3000);
+        const expectdate: string = "12/20/2027";
+        expect(await date.inputValue()).toBe(expectdate);
+
+        await browser.close();
+
+    });
 
 });
-

@@ -1,8 +1,8 @@
 
 
-/*import { test, expect, Locator } from "@playwright/test";
+import { test, expect, Locator,chromium } from "@playwright/test";
 
-// text input/ textBox
+// 1.text input/ textBox
 test("Actions", async ({ page }) => {
 
     await page.goto("https://testautomationpractice.blogspot.com/");
@@ -27,10 +27,173 @@ test("Actions", async ({ page }) => {
 
     // Verify textbox value
     expect(maxlength).toBe("hiiii");
-                                 */
+
+       /*
+
+import { test, expect, Locator, chromium } from "@playwright/test";
+
+test.describe("suit", async () => {
+
+    test.only('test', async () => {
+
+        const browser = await chromium.launch({ headless: false });
+
+        const context = await browser.newContext();
+
+        const page = await context.newPage();
+
+        await page.goto("https://testautomationpractice.blogspot.com/");
+
+        // Get textboxes
+        const d: Locator[] = [
+            page.getByPlaceholder("Enter Name"),
+            page.getByPlaceholder("Enter Email"),
+            page.getByPlaceholder("Enter Phone"),
+            page.locator("textarea").first()   // Address (textarea)
 
 
-    // radio button
+            or
+
+             page.locator('input[name="name"]'),
+    page.locator('input[name="email"]'),
+    page.locator('input[name="phone"]'),
+    page.locator('textarea[name="address"]'),
+        ];
+
+        // Check visibility and enabled
+        for (let s of d) {
+            await expect(s).toBeVisible();
+            await expect(s).toBeEnabled();
+        }
+
+        // Fill values
+        await d[0].fill("akash");
+        await d[1].fill("akash@123353");
+        await d[2].fill("1124423534");
+        await d[3].fill("vijaya");
+
+        // Name
+        const v: string | null = await d[0].getAttribute("maxlength");
+        console.log("Name maxlength:", v);
+        expect(v).toBe("15");
+
+        const q: string = await d[0].inputValue();
+        console.log("Name value:", q);
+        expect(q).toBe("akash");
+
+        // Email
+        const e: string | null = await d[1].getAttribute("maxlength");
+        console.log("Email maxlength:", e);
+        expect(e).toBe("25");
+
+        const r: string = await d[1].inputValue();
+        console.log("Email value:", r);
+        expect(r).toBe("akash@123353");
+
+        // Phone
+        const t: string | null = await d[2].getAttribute("maxlength");
+        console.log("Phone maxlength:", t);
+        expect(t).toBe("10");
+
+        const y: string = await d[2].inputValue();
+        console.log("Phone value:", y);
+        expect(y).toBe("1124423534");
+
+        // Address
+        const u: string | null = await d[3].getAttribute("maxlength");
+        console.log("Address maxlength:", u);
+        expect(u).toBeNull();
+
+        const i: string = await d[3].inputValue();
+        console.log("Address value:", i);
+        expect(i).toBe("vijaya");
+
+        await browser.close();
+
+    });
+
+});
+       */
+
+
+
+                                 
+})
+
+ /*
+import { test, expect, Locator, chromium } from "@playwright/test";
+
+test.describe("suit", async () => {
+
+    test.only('test', async () => {
+
+        const browser = await chromium.launch({ headless: false });
+
+        const context = await browser.newContext();
+
+        const page = await context.newPage();
+
+        await page.goto("https://testautomationpractice.blogspot.com/");
+
+        // Get textboxes
+        const d: Locator[] = [
+            page.getByPlaceholder("Enter Name"),
+            page.getByPlaceholder("Enter EMail"),
+            page.getByPlaceholder("Enter Phone"),
+            page.getByRole("textbox").nth(3),   // Address textarea (4th textbox on the page)
+        ];
+
+        // Check visibility and enabled
+        for (let g of d) {
+
+            await expect(g).toBeVisible();
+
+            await expect(g).toBeEnabled();
+
+        }
+
+        // Fill textbox values
+        await d[0].fill("akash");
+
+        await d[1].fill("aksh@jdafj");
+
+        await d[2].fill("1242536346");
+
+        await d[3].fill("vijaya");
+
+        // Get maxlength attribute (may be null if the page doesn't set one)
+        const f = await d[0].getAttribute("maxlength");
+
+        console.log("Maximum length:", f);
+        expect(f).toBe(15);
+
+        // Get textbox values
+        const v = await d[0].inputValue();
+
+        console.log("Textbox value:", v);
+
+        expect(v).toBe("akash");
+
+        expect(await d[1].inputValue()).toBe("aksh@jdafj");
+
+        expect(await d[2].inputValue()).toBe("1242536346");
+
+        expect(await d[3].inputValue()).toBe("vijaya");
+
+        await browser.close();
+
+    });
+
+});
+
+ */
+
+
+
+
+
+
+    // 2. radio button
 
 
 /*import { test, expect, Locator } from "@playwright/test";
@@ -56,8 +219,78 @@ test("radio button", async ({ page }) => {
 
     // Assertion using Playwright expect
     await expect(Radiobutton).toBeChecked();
-                                  */
 
+
+     and 
+
+     
+     import { test, expect, Locator, chromium } from "@playwright/test";
+     
+     test.describe("suit", async () => {
+     
+         test.only('test', async () => {
+     
+             const browser = await chromium.launch({ headless: false });
+     
+             const context = await browser.newContext();
+     
+             const page = await context.newPage();
+     
+             await page.goto("https://testautomationpractice.blogspot.com/");
+     
+             // Get radio buttons
+     
+             const days: string[] = ["#male", "#female"];
+     
+             const d: Locator[] = days.map(index =>
+                 page.locator(index)
+
+
+                 or
+                  const days: string[] = ["male", "female"];
+
+       
+
+const d: Locator[] = days.map(index =>
+    page.locator(`[id="${index}"]`)
+             );
+
+             or
+
+             const days: string[] = ["Male", "Female"];
+
+        const f: Locator[] = days.map(index =>
+            page.getByLabel(index, { exact: true })
+     
+             // Check radio buttons
+             for (let f of d) {
+     
+                 await expect(f).toBeVisible();
+     
+                 await expect(f).toBeEnabled();
+     
+                 await f.check();
+     
+                 await expect(f).toBeChecked();
+     
+                 console.log("Radio button selected");
+     
+             }
+     
+             await page.waitForTimeout(5000);
+     
+             await browser.close();
+     
+         });
+     
+     });
+     
+
+
+
+                                  */
+// 3 check box
+//======
 // 1. ChekBox
 /*import { test, expect, Locator } from "@playwright/test";
 
@@ -75,88 +308,81 @@ test.only("check box", async ({ page }) => {
                                             */
 
  // 2. select all the chek box and asser in each checked
-import { test, expect, Locator } from "@playwright/test";
-
-test.only("check box", async ({ page }) => {
-
-    await page.goto("https://testautomationpractice.blogspot.com/");
-
-    const days: string[] = [
-        "sunday",
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday",
-        "saturday"
-    ];
-
-    // 3.  Create locators for all checkboxes
-    const chekBox1: Locator[] = days.map(day => page.getByLabel(day, { exact: true }));
-
-    // Verify checkbox count
-    expect(chekBox1.length).toBe(7);
-
-    // Check all checkboxes
-    for (const check1 of chekBox1) {
-        await check1.check();
-        await expect(check1).toBeChecked();
-        await page.waitForTimeout(3000);
-    }
-
-    
-// 4.  unchecked last 3 boxes and assert
-// Uncheck the last 3 checkboxes
-for (const check1 of chekBox1.slice(-3)) {
-
-    await check1.uncheck();
-
-    await expect(check1).not.toBeChecked();
-    await page.waitForTimeout(3000);
-}
-
-// 5. Topple checkboxes:  if checked, unchake, if unchake, check. assert state flipped
-
-for (const check1 of chekBox1) {
-
-    if (await check1.isChecked()) {
-
-        // If already checked, uncheck it
-        await check1.uncheck();
-        await expect(check1).not.toBeChecked();
-
-    } else {
-
-        // If unchecked, check it
-        await check1.check();
-        await expect(check1).toBeChecked();
-    }
-}
 
 
-// 6. randomly selected a checkboxes -select checkbox by index [1,3,6]
+test.describe("suit", async () => {
 
-const indexes: number[] = [1, 3, 6];
+    test.only('test', async () => {
 
-for (const i of indexes) {
-    await chekBox1[i].check();
-    await expect(chekBox1[i]).toBeChecked();
-}
-await page.waitForTimeout(3000);
+        const browser = await chromium.launch({ headless: false });
 
-// 7. select the checkbox based on the labels
-const weekname: string = "wednesday";
+        const context = await browser.newContext();
 
-for (const label of days) {
+        const page = await context.newPage();
 
-    if (label.toLowerCase() === weekname.toLowerCase()) {
+        await page.goto("https://testautomationpractice.blogspot.com/");
 
-        const checkbox1: Locator = page.getByLabel(label);
+        // Checkboxes
+        const d: string[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-        await checkbox1.check();
+        const f: Locator[] = d.map(label =>
+            page.getByLabel(label, { exact: true })
+        );
 
-        await expect(checkbox1).toBeChecked();
-    }
-}
+        // 1. Check all days
+        for (let g of f) {
+            await expect(g).toBeVisible();
+            await expect(g).toBeEnabled();
+            await g.check();
+            await expect(g).toBeChecked();
+        }
+
+        // 2. Uncheck Friday and Saturday
+        for (let b of f.slice(-2)) {
+            await b.uncheck();
+            await expect(b).not.toBeChecked();
+        }
+
+        // 3. Toggle all: checked -> unchecked, unchecked -> checked
+        for (let n of f) {
+            if (await n.isChecked()) {
+                await n.uncheck();
+                await expect(n).not.toBeChecked();
+            } else {
+                await n.check();
+                await expect(n).toBeChecked();
+            }
+        }
+
+        // 4. Check Monday, Wednesday, Thursday (indexes 1, 3, 4)
+        const indexes: number[] = [1, 3, 4];
+        for (let m of indexes) {
+            await f[m].check();
+            await expect(f[m]).toBeChecked();
+        }
+
+        // 5. Check whether Friday is present
+        const l: string = "Friday";
+        let found: boolean = false;
+
+        for (let p of d) {
+            if (p === l) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            console.log("present");
+        } else {
+            console.log("not present");
+        }
+
+        // Real check on the page
+        await expect(page.getByLabel(l, { exact: true })).toBeVisible();
+
+        await browser.close();
+
+    });
 
 });

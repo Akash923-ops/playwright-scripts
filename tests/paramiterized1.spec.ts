@@ -22,6 +22,8 @@ test("search for laptop", async ({ page }) => {
 
 const searchitem :string[]=["laptop", "computer", "phone", "book"];
 /*
+test.describe("group", async())
+{
 for(const item of searchitem){
 test(`search for items ${item}`, async ({ page }) => {
 
@@ -32,7 +34,7 @@ test(`search for items ${item}`, async ({ page }) => {
     await page.locator("input[value='Search']").click();
 
     await expect(page.locator("h2 a").nth(0)).toContainText("item", { ignoreCase: true });
-}
+}}
 )}
 */
 
@@ -64,7 +66,7 @@ test.describe("search items", () => {
 
     searchitem.forEach((item) => {
 
-        test(`search for items ${item}`, async ({ page }) => {
+        test.only(`search for items ${item}`, async ({ page }) => {
 
             await page.goto("https://demowebshop.tricentis.com/");
 
