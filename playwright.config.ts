@@ -39,7 +39,7 @@ export default defineConfig({
 
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  //workers:3, //---by akash
+  //workers:2, //---by akash
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
@@ -62,15 +62,15 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-     // fullyParallel: true,
+     //fullyParallel: true,
     },
 /*
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
-
-    */
+*/
+    
    /* {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },

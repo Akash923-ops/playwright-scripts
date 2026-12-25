@@ -86,3 +86,53 @@ test.describe("search items", () => {
 
 
 
+
+
+
+
+// multple search products
+import { chromium } from "@playwright/test";
+
+const logindata: string[][] = [
+    ["laura.taylor1234@example.com", "test123", "valid"],
+    ["invaliduser@example.com", "test321", "invalid"],
+    ["validuser@example.com", "testxyz", "invalid"],
+    ["", "", "invalid"]];
+
+test.describe("suit for pracrice", () => {
+
+    test.only(`search for uname, pwd ${"email"},${"pwd"},${"validity"}`, async () => {
+        test.setTimeout(120000);
+        const browser = await chromium.launch();
+        const context = await browser.newContext();
+        const page = await context.newPage();
+
+        page.setDefaultTimeout(10000);
+        page.setDefaultNavigationTimeout(30000);
+
+        await page.goto("https://demowebshop.tricentis.com");
+
+        // or
+
+        for (let [email, pwd, validity] of logindata) {
+
+            console.log(email, pwd, validity);
+
+            await page.locator(".ico-login").click();
+            await page.locator("#Email").fill(email);
+            await page.locator("#Password").fill(pwd);
+            await page.locator("input[class='button-1 login-button']").click();
+
+            if (validity === "valid") {
+                const logout = page.locator("a[class='ico-logout']");
+                await expect(logout).toBeVisible();
+                await logout.click();
+            } else {
+                const error = page.locator(".validation-summary-errors");
+                await expect(error).toBeVisible();
+            }
+        }
+
+        await browser.close();
+    });
+});
