@@ -1,68 +1,73 @@
-import { expect, Location, test } from "@playwright/test";
 
-test.only("test1", async ({ page }) => {
+import { test, expect, chromium, Page } from '@playwright/test';
+
+async function name(
+  targetyear: string,
+  targetmonth: string,
+  targetdate: string,
+  page: Page,
+  isfuture: boolean
+) {
+  while (true) {
+    const month = await page.locator("span[class='ui-datepicker-month']").innerText();
+    const year = await page.locator("span[class='ui-datepicker-year']").innerText();
+
+    if (year === targetyear && month === targetmonth) {
+      break;
+    }
+
+    if (isfuture) {
+      await page.locator('.ui-datepicker-next').click();
+    } else {
+      await page.locator('.ui-datepicker-prev').click();
+    }
+  }
+
+  const t = await page.locator("table[class='ui-datepicker-calendar'] a").all();
+
+  for (const a of t) {
+    const b = await a.innerText();
+
+    if (b === targetdate) {
+      await a.click();
+      break;
+    }
+  }
+}
+
+test.describe('test suit for practice', () => {
+
+  test('test for practice', async () => {
     test.setTimeout(120000);
-   await page.goto("https://practice.expandtesting.com/dynamic-table#google_vignette");
 
-   page.setDefaultTimeout(10000);
-   page.setDefaultNavigationTimeout(30000)
+    const browser = await chromium.launch();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(30000);
 
-    const table=   page.locator("table[class='table table-striped']>tbody>tr",{hasText: "chrome"})
-   const td=  (await table.locator("td", {hasText: "%"}).innerText()).trim();
+    await page.goto('https://testautomationpractice.blogspot.com/');
 
+    const page1 = context.pages();
+    console.log(page1.length);
+    console.log(page1[0].url());
+    console.log(await page1[0].title());
 
-  const v= (await page.locator("p[id='chrome-cpu']").innerText()).trim();
+    await expect(page).toHaveURL('https://testautomationpractice.blogspot.com/');
+    await expect(page).toHaveTitle('Automation Testing Practice');
 
-console.log(td)
-console.log(v)
-expect(v).toContain(td);
+    const a = page.locator('#datepicker');
+    await a.click();   // open the calendar
+        console.log('Selected date:', await a.inputValue());
 
+    await name('2027', 'December', '31', page, true);
 
-
- 
-
-   const mbps=   table.locator("td", {hasText: "Mbps"});
-    const MB=   table.locator("td", {hasText: "MB"});
-     const cc=   table.locator("td", {hasText: "MB/s"});
-
-     const a:string[]= await            mbps.allInnerTexts();  
-     
-    
-          for( let vg of a)
-          {
-             console.log(vg);
-             expect(vg).toMatch(/mb/i)
-           
-
-          }
+    const ex = '12/31/2027';
+    await expect(a).toHaveValue(ex);
 
 
-
-           const a1:string[]= await            MB.allInnerTexts();  
-     
-    
-          for( let vg1 of a1)
-          {
-             console.log(vg1);
-             expect(vg1).toMatch(/mb/i)
-           
-
-          }
-
-
-   const a2:string[]= await            cc.allInnerTexts();  
-     
-    
-          for( let vg3 of a2)
-          {
-             console.log(vg3);
-             expect(vg3).toMatch(/mb/i)
-           
-
-          }
-
-
-
-await page.waitForTimeout(30000)
-
-})
+        console.log('Selected date:', await a.inputValue());
+    await page.waitForTimeout(3000);
+    await browser.close();
+  });
+});

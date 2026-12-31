@@ -261,6 +261,12 @@ const d: Locator[] = days.map(index =>
 
         const f: Locator[] = days.map(index =>
             page.getByLabel(index, { exact: true })
+
+            //or
+        // const radios: Locator[] = genders.map(name => page.getByRole('radio', { name, exact: true })
+
+
+
      
              // Check radio buttons
              for (let f of d) {
@@ -327,6 +333,12 @@ test.describe("suit", async () => {
 
         const f: Locator[] = d.map(label =>
             page.getByLabel(label, { exact: true })
+
+
+            //or
+
+            //const radios: Locator[] = genders.map(name => page.getByRole('checkbox', { name, exact: true })
+            
         );
 
         // 1. Check all days

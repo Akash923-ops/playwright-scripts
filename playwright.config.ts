@@ -54,7 +54,7 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "retain-on-failure",      // by akash
+    trace: "on",      // by akash
   },
 
   /* Configure projects for major browsers */
